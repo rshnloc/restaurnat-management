@@ -1,0 +1,89 @@
+# ==========================================
+# Restaurant Management - Root .gitignore
+# ==========================================
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Code Editors
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.bak
+
+# Environment variables & secrets (defense-in-depth)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Backend (Python / FastAPI / SQLite)
+# ==========================================
+backend/venv/
+backend/.venv/
+backend/env/
+backend/ENV/
+backend/__pycache__/
+backend/*/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/*.db
+backend/*.sqlite3
+backend/*.sqlite
+backend/dist/
+backend/build/
+backend/*.egg-info/
+
+# Generic Python rules
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+*.sqlite
+
+# ==========================================
+# Frontend (Node / TypeScript / Vite / React)
+# ==========================================
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/*.local
+frontend/.eslintcache
+frontend/.turbo
+
+# Generic Node rules
+node_modules/
+dist/
+dist-ssr/
+.vite/
