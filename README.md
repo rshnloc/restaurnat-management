@@ -1,36 +1,23 @@
-# BistroOps - Restaurant Management System
+# BistroOps - Enterprise Restaurant Management System
 
-A full-stack restaurant management application built with **Python (FastAPI + SQLite)** and **TypeScript (React + Vite)**.
+A production-ready, full-stack restaurant management platform built with **Python (FastAPI + SQLite)** and **TypeScript (React + Vite)**.
 
-> **Zero Credentials Required**: No Docker, no external cloud dependencies, no API keys, and no real personal or confidential client data. All mock and sample records use test names, demo addresses, and placeholder contacts.
+> **Zero Credentials Required**: No Docker needed, no external cloud dependencies, no API keys, and no live credentials. Operates completely offline with local SQLite. All seed profiles use mock demo names and fictional contact info.
 
 ---
 
-## 🚀 Key Features
+## 🚀 Key Modules & Capabilities
 
-1. **Operations Dashboard**:
-   - Real-time KPI summaries: Total tables, currently occupied tables, active orders in kitchen, and total daily revenue.
-   - Quick glances at live kitchen tickets and upcoming reservations.
-
-2. **Floor & Dining Table Management**:
-   - Interactive table layout status (`AVAILABLE`, `OCCUPIED`, `RESERVED`).
-   - Create tables with specific capacities and locations (*Main Dining, Patio, Bar, Private Room*).
-   - One-click seating, status toggling, and table freeing upon order completion.
-
-3. **Menu Catalog**:
-   - Manage categories: Appetizers, Mains, Desserts, Beverages.
-   - Add new dishes with pricing, descriptions, and preparation times.
-   - Mark items *Sold Out* / *Available* or delete items.
-
-4. **Reservations Booking**:
-   - Customer booking schedule with party sizes, timestamps, and special requests.
-   - Link reservations to specific dining tables.
-   - Status pipeline: *Confirmed* -> *Seated* -> *Completed* / *Cancelled*.
-
-5. **Kitchen & Orders (KDS / POS)**:
-   - Create dine-in or takeaway orders.
-   - Multi-item selector with automatic pricing and subtotal calculations.
-   - Live order workflow: `PENDING` ➔ `PREPARING` ➔ `READY` ➔ `SERVED` ➔ `COMPLETED (Billed)`.
+1. **Operations & Revenue Dashboard**: Real-time sales, tax collected, tips, table occupancy, active orders, and category revenue analytics.
+2. **Floor & Dining Tables Layout**: Real-time multi-zone table management (*Main Dining, Patio, Rooftop, Bar, Private Room*) with live statuses (`AVAILABLE`, `OCCUPIED`, `RESERVED`, `CLEANING`, `OUT_OF_SERVICE`) and QR codes.
+3. **Live Kitchen Display System (KDS)**: Dine-in, Takeaway, and Delivery ticketing with per-dish cooking progression (`PENDING ➔ COOKING ➔ READY ➔ SERVED ➔ BILLED`).
+4. **Menu Engineering & Recipes**: Dish catalog with margins, target food costs, prep times, calories, and allergen flags (Vegan, Veg, Gluten-Free).
+5. **Reservations Booking System**: Customer booking schedule with party sizes, timestamps, special requests, and auto-table assignment.
+6. **Inventory Stock Tracking & Alerts**: SKU tracking with low-stock warnings, unit valuations, and stock adjustments with audit logs.
+7. **Staff HR & Shift Attendance**: Employee directory across roles (*Manager, Head Chef, Line Cook, Server, Bartender, Host*) and shift clock-in/out records.
+8. **Customer CRM & VIP Loyalty Club**: Member tiering (*Bronze, Silver, Gold, Platinum VIP*), automated point rewards, and multi-factor guest feedback reviews.
+9. **Logistics & Purchase Orders (PO)**: Vendor directory with payment terms (*NET15, NET30, NET60, COD*) and multi-item PO generation.
+10. **Billing & Kitchen Spoilage Log**: Settled receipts ledger and food waste logs with financial loss calculations.
 
 ---
 
@@ -39,45 +26,88 @@ A full-stack restaurant management application built with **Python (FastAPI + SQ
 ```
 restaurnat-management/
 ├── backend/
-│   ├── main.py            # FastAPI REST API + SQLite database schema and seed data
-│   ├── restaurant.db      # SQLite database (auto-generated)
-│   └── venv/              # Python virtual environment
+│   ├── database.py         # SQLite schema (17 tables), relations & seed records
+│   ├── main.py             # FastAPI entry point & CORS configuration
+│   ├── router.py           # Enterprise REST API endpoints
+│   ├── schemas.py          # Pydantic validation schemas
+│   └── requirements.txt    # Backend Python package requirements
 ├── frontend/
 │   ├── src/
-│   │   ├── App.tsx        # Main application component & tabs
-│   │   ├── api.ts         # Type-safe API client
-│   │   ├── types.ts       # TypeScript interfaces
-│   │   ├── index.css      # Custom dark modern styling
-│   │   └── main.tsx
+│   │   ├── views/          # Modular views (Dashboard, Tables, KDS, Menu, Staff, etc.)
+│   │   ├── App.tsx         # Main application navigation & checkout settlement
+│   │   ├── api.ts          # Type-safe API client
+│   │   ├── types.ts        # Comprehensive domain interfaces
+│   │   └── index.css       # Responsive dark executive theme
 │   ├── package.json
 │   └── tsconfig.json
-├── start.sh               # One-click start script for both services
+├── requirements.txt        # Root server requirements
+├── start.sh                # One-click start script for both services
 └── README.md
 ```
 
 ---
 
-## 🏃 Running the Application
+## 🏃 Getting Started & Running
 
-### Option A: Using the Start Script
+### Prerequisites
+- **Python**: 3.10 or higher
+- **Node.js**: v18 or higher (with `npm`)
+
+---
+
+### Method 1: Using the All-in-One Start Script (Fastest)
+
 ```bash
 chmod +x start.sh
 ./start.sh
 ```
+This automatically boots:
+- **Backend API**: `http://localhost:8000` (Swagger interactive docs at `http://localhost:8000/docs`)
+- **Frontend App**: `http://localhost:5173`
 
-### Option B: Running Manually
+---
 
-#### 1. Backend (FastAPI)
+### Method 2: Running Manually (Server / Local Development)
+
+#### 1. Setup & Start Backend (FastAPI)
 ```bash
+# Navigate to backend directory
 cd backend
-./venv/bin/uvicorn main:app --reload --port 8000
+
+# Create and activate Python virtual environment
+python3 -m venv venv
+source venv/bin/activate    # On Windows: venv\Scripts\activate
+
+# Install required packages
+pip install -r requirements.txt
+
+# Start the FastAPI server
+uvicorn main:app --reload --port 8000
 ```
 - API Base: `http://localhost:8000`
 - Swagger Interactive Docs: `http://localhost:8000/docs`
 
-#### 2. Frontend (React + TypeScript)
+#### 2. Setup & Start Frontend (React + TypeScript + Vite)
+In a new terminal window:
 ```bash
+# Navigate to frontend directory
 cd frontend
+
+# Install Node dependencies
+npm install
+
+# Start Vite development server
 npm run dev
 ```
-- App UI: `http://localhost:5173`
+- Web Application: `http://localhost:5173`
+
+---
+
+### 📦 Building for Production
+
+#### Build Frontend:
+```bash
+cd frontend
+npm run build
+```
+Static assets will be compiled into `frontend/dist`.
